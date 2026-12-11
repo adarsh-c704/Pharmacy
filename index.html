@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kabir Pharmacy – Your Trusted Local Pharmacy | Bidholi, Dehradun</title>
+  
+  <!-- Tailwind CSS with custom configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#0F7A3F',
+              600: '#0d6b37',
+              700: '#0a5c2f',
+              800: '#084d27',
+              900: '#053e1f',
+              DEFAULT: '#0F7A3F'
+            },
+            dark: '#111827'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="bg-[#fbfdfc] text-gray-800 antialiased flex flex-col min-h-screen">
+
+  <!-- ================= NAVBAR ================= -->
+    <!-- ================= CONSISTENT NAVBAR (Exact to web_designs/navbar.png) ================= -->
+  <header class="sticky top-0 z-50 bg-[#fbfdfc]/90 backdrop-blur-md py-3 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-[0_4px_25px_rgba(0,0,0,0.06)] border border-gray-100/80 px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Left: Logo & Location (Exact to navbar.png) -->
+      <a href="index.html" class="flex items-center group shrink-0">
+        <!-- Green Pharmacy Cross with inner plus sign (from navbar.png) -->
+        <div class="w-10 h-10 flex items-center justify-center shrink-0">
+          <svg class="w-9 h-9 text-[#0F7A3F]" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 4C15 2.89543 15.8954 2 17 2H23C24.1046 2 25 2.89543 25 4V15H36C37.1046 15 38 15.8954 38 17V23C38 24.1046 37.1046 25 36 25H25V36C25 37.1046 24.1046 38 23 38H17C15.8954 38 15 37.1046 15 36V25H4C2.89543 25 2 24.1046 2 23V17C2 15.8954 2.89543 15 4 15H15V4Z" stroke="#0F7A3F" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M20 17V23M17 20H23" stroke="#0F7A3F" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Vertical Divider (from navbar.png) -->
+        <div class="h-8 w-px bg-gray-200 mx-3 sm:mx-3.5"></div>
+
+        <!-- Brand Name & Location -->
+        <div>
+          <span class="text-base sm:text-lg font-black text-gray-900 tracking-tight block leading-tight">Kabir Pharmacy</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-gray-600 flex items-center gap-1 mt-0.5">
+            <svg class="w-3.5 h-3.5 text-primary-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Bidholi, Dehradun</span>
+          </span>
+        </div>
+      </a>
+
+            <!-- Center: Nav Links (Home, Medicines, Catalog, About Us, Contact Us, My Orders) -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+        <a href="index.html" class="bg-[#e8f7ee] text-[#0F7A3F] font-bold px-3 py-1.5 lg:px-4 lg:py-2 rounded-xl text-xs lg:text-sm transition-colors">Home</a>
+        <a href="customer_view/products.html?category=medicines" class="px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-gray-800 hover:text-primary-600 transition-colors">Medicines</a>
+        <a href="customer_view/products.html" class="px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-gray-800 hover:text-primary-600 transition-colors">Catalog</a>
+        <a href="customer_view/about.html" class="px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-gray-800 hover:text-primary-600 transition-colors">About Us</a>
+        <a href="customer_view/contact.html" class="px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-gray-800 hover:text-primary-600 transition-colors">Contact Us</a>
+        <a href="customer_view/orders.html" class="px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-xl text-xs lg:text-sm font-bold text-gray-800 hover:text-primary-600 transition-colors">My Orders</a>
+      </nav>
+
+      <!-- Right: Divider | Cart (badge 3) | Shahid -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        
+        <!-- Vertical Divider (from navbar.png) -->
+        <div class="h-7 w-px bg-gray-200 hidden sm:block"></div>
+
+        <!-- Cart with green circle badge (from navbar.png) -->
+        <a href="customer_view/cart.html" class="relative p-1 text-gray-800 hover:text-primary-600 transition-colors" title="Shopping Cart">
+          <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="cart-badge absolute -top-1.5 -right-2 w-5 h-5 bg-[#0F7A3F] text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-sm">3</span>
+        </a>
+
+        <!-- User Profile: Shahid (from navbar.png) -->
+        <div id="nav-user-container">
+          <a href="customer_view/profile.html" class="flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-primary-600 transition-colors">
+            <svg class="w-5 h-5 stroke-[2] text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span class="hidden sm:inline">Shahid</span>
+          </a>
+        </div>
+        <!-- Admin Portal (Small Corner Link) -->
+        <div class="hidden sm:flex items-center">
+          <div class="h-5 w-px bg-gray-200 mr-2.5"></div>
+          <a href="admin/dashboard.html" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-gray-500 hover:text-[#0F7A3F] hover:bg-emerald-50 transition-colors" title="Pharmacist & Admin Portal">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-primary-600"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+
+
+        <!-- Mobile Menu Toggle Button -->
+        <button onclick="toggleMobileNav()" class="md:hidden p-1.5 rounded-lg text-gray-700 hover:bg-gray-100">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+        <!-- Mobile Nav Slide-down -->
+    <div id="mobile-nav-panel" class="hidden md:hidden max-w-7xl mx-auto mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 space-y-2">
+      <a href="index.html" class="block font-bold text-sm text-[#0F7A3F] bg-[#e8f7ee] py-2 px-3 rounded-lg">Home</a>
+      <a href="customer_view/products.html?category=medicines" class="block font-bold text-sm text-gray-800 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">Medicines</a>
+      <a href="customer_view/products.html" class="block font-bold text-sm text-gray-800 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">Catalog</a>
+      <a href="customer_view/about.html" class="block font-bold text-sm text-gray-800 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">About Us</a>
+      <a href="customer_view/contact.html" class="block font-bold text-sm text-gray-800 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">Contact Us</a>
+      <a href="customer_view/orders.html" class="block font-bold text-sm text-gray-800 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">My Orders</a>
+      <a href="customer_view/profile.html" class="block font-bold text-sm text-gray-800 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">My Profile (Shahid)</a>
+    
+      <div class="pt-2 border-t border-gray-100">
+        <a href="admin/dashboard.html" class="flex items-center gap-2 font-bold text-xs text-gray-500 hover:text-primary-600 py-2 px-3 rounded-lg hover:bg-emerald-50">
+          <i data-lucide="shield-check" class="w-4 h-4 text-primary-600"></i>
+          <span>Pharmacist & Admin Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative bg-hero-pattern overflow-hidden pt-10 pb-16 lg:pt-14 lg:pb-24 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Location Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-primary-600 text-xs sm:text-sm font-semibold">
+            <i data-lucide="map-pin" class="w-4 h-4 text-primary-500"></i>
+            <span>Serving Bidholi, Kandoli, Mandeuwala & UPES Campus</span>
+          </div>
+
+          <!-- Hero Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-[1.12]">
+            Your Trusted<br>
+            <span class="text-primary-500">Local Pharmacy</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-gray-600 max-w-xl font-normal leading-relaxed">
+            Order genuine medicines, healthcare and wellness products online from Kabir Pharmacy, Bidholi. Fast doorstep delivery and expert pharmacist guidance right to your door.
+          </p>
+
+          <!-- Search Bar -->
+          <form onsubmit="handleHeroSearch(event)" class="relative max-w-xl">
+            <div class="flex items-center bg-white rounded-2xl border-2 border-emerald-100 shadow-[0_8px_25px_-5px_rgba(15,122,63,0.1)] p-2 focus-within:border-primary-500 transition-all">
+              <div class="pl-3 pr-2 text-gray-400">
+                <i data-lucide="search" class="w-5 h-5"></i>
+              </div>
+              <input 
+                id="hero-search-input"
+                type="text" 
+                placeholder="Search for medicines, categories or brands..."
+                class="w-full text-sm sm:text-base outline-none text-gray-800 placeholder-gray-400 bg-transparent py-2"
+              >
+              <button 
+                type="submit" 
+                class="btn-primary py-2.5 px-6 rounded-xl font-bold text-sm shrink-0 shadow-sm hover:shadow"
+              >
+                Search
+              </button>
+            </div>
+          </form>
+
+          <!-- 3 Service Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4">
+            
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-primary-600 flex items-center justify-center shrink-0">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-gray-900">Fast Delivery</h4>
+                <p class="text-xs text-gray-500">Within 4–6 hrs</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-primary-600 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-gray-900">Genuine Medicines</h4>
+                <p class="text-xs text-gray-500">100% verified stock</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-primary-600 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-gray-900">WhatsApp Updates</h4>
+                <p class="text-xs text-gray-500">Instant order & delivery alerts</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right Hero Visual Frame -->
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md aspect-[4/3] rounded-3xl bg-gradient-to-tr from-emerald-100/80 via-emerald-50/50 to-white p-3 shadow-xl border border-emerald-100/60">
+            <div class="w-full h-full rounded-2xl bg-[#e6edf2] flex flex-col items-center justify-center relative overflow-hidden shadow-inner group">
+              
+              <!-- Subtle decorative medical iconography background -->
+              <div class="absolute inset-0 opacity-15 flex items-center justify-center">
+                <svg class="w-48 h-48 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                  <path d="M12 2v20M2 12h20"/>
+                </svg>
+              </div>
+
+              <!-- Design Image Placeholder Icon -->
+              <div class="w-20 h-20 rounded-2xl bg-white/70 backdrop-blur-sm shadow-md flex items-center justify-center text-gray-400 mb-4 z-10">
+                <i data-lucide="image" class="w-10 h-10 stroke-[1.5]"></i>
+              </div>
+              
+              <span class="text-sm font-medium text-gray-500 tracking-wide z-10">Kabir Pharmacy Storefront</span>
+
+              <!-- Bottom Right Tagline -->
+              <div class="absolute bottom-4 right-5 text-right z-10">
+                <span class="text-xs font-semibold text-gray-600 block">Your health, our priority</span>
+                <div class="w-12 h-1 bg-primary-500 rounded-full ml-auto mt-1"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHOP BY CATEGORY ================= -->
+  <section class="py-14 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="section-title">Shop by Category</h2>
+        <a href="customer_view/products.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-500 hover:text-primary-600 group">
+          <span>View All</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
+
+      <!-- Categories 8 Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-5" id="categories-container">
+        <!-- Rendered dynamically via JS for 8 categories matching design -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= POPULAR MEDICINES ================= -->
+  <section class="py-14 bg-[#fbfdfc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="section-title">Popular Medicines</h2>
+        <a href="customer_view/products.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-500 hover:text-primary-600 group">
+          <span>View All</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
+
+      <!-- 5 Product Cards Grid (Matching reference home_page.png) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" id="popular-products-container">
+        <!-- Injected via JavaScript from DEMO_DATA.products -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= HEALTHCARE ESSENTIALS BANNER ================= -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-emerald-600 to-primary-500 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-lg">
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <span class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold tracking-wide uppercase">Student & Local Resident Care</span>
+          <h3 class="text-2xl sm:text-4xl font-extrabold leading-tight">Need Urgent Medicine in Bidholi or UPES Campus?</h3>
+          <p class="text-emerald-50 text-sm sm:text-base leading-relaxed">
+            Order directly or connect with our certified pharmacist on WhatsApp for quick dosage advice, emergency refills, and hostel delivery.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-4 items-center">
+            <a href="customer_view/products.html" class="bg-white text-primary-600 hover:bg-emerald-50 font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md">
+              Browse All Medicines
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" class="bg-primary-700/60 hover:bg-primary-700 border border-white/30 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative background circles -->
+        <div class="absolute -right-10 -bottom-10 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 mt-auto border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-gray-800">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-primary-500 flex items-center justify-center text-white font-bold">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m8-8H4"/></svg>
+            </div>
+            <div>
+              <span class="text-xl font-extrabold text-white">Kabir Pharmacy</span>
+              <p class="text-xs text-emerald-400">Bidholi, Dehradun</p>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Your neighborhood pharmacy dedicated to providing authentic healthcare essentials, prescription medicines, and rapid doorstep delivery across Bidholi, UPES campus, and neighboring areas.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-800 text-emerald-400 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Open Now (8:00 AM – 10:00 PM)
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="index.html" class="hover:text-emerald-400 transition-colors">Home</a></li>
+            <li><a href="customer_view/products.html" class="hover:text-emerald-400 transition-colors">All Products</a></li>
+            <li><a href="customer_view/products.html?category=medicines" class="hover:text-emerald-400 transition-colors">Medicines</a></li>
+            <li><a href="customer_view/products.html?category=healthcare-devices" class="hover:text-emerald-400 transition-colors">Medical Devices</a></li>
+            <li><a href="customer_view/about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider">Customer Care</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="customer_view/orders.html" class="hover:text-emerald-400 transition-colors">Track Orders</a></li>
+            <li><a href="customer_view/cart.html" class="hover:text-emerald-400 transition-colors">Shopping Cart</a></li>
+            <li><a href="customer_view/checkout.html" class="hover:text-emerald-400 transition-colors">Checkout</a></li>
+            <li><a href="customer_view/profile.html" class="hover:text-emerald-400 transition-colors">My Profile</a></li>
+            <li><a href="customer_view/contact.html" class="hover:text-emerald-400 transition-colors">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact / Location -->
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider">Store Location</h4>
+          <div class="space-y-2.5 text-sm text-gray-400">
+            <p class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>Main Market, Bidholi, near UPES Energy Acres, Dehradun, Uttarakhand – 248007</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>+91 98765 43210</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>support@kabirpharmacy.com</span>
+            </p>
+          </div>
+          <div class="pt-2">
+            <a href="admin/dashboard.html" class="text-xs font-semibold text-gray-500 hover:text-emerald-400 inline-flex items-center gap-1">
+              <i data-lucide="lock" class="w-3 h-3"></i> Admin & Staff Login
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+        <p>&copy; 2026 Kabir Pharmacy, Bidholi. All rights reserved.</p>
+        <p class="text-emerald-400 font-medium">Licensed Pharmacy · Fast Local Delivery · 100% Genuine Care</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SEARCH MODAL ================= -->
+  <div id="search-modal" class="modal-overlay" onclick="closeSearchModal(event)">
+    <div class="modal-card max-w-xl p-6" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <div class="flex items-center gap-2.5 flex-1 mr-4">
+          <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
+          <input 
+            id="modal-search-input" 
+            type="text" 
+            placeholder="Search medicine (e.g., Paracetamol, Cetirizine)..." 
+            class="w-full text-base font-medium outline-none text-gray-800 placeholder-gray-400"
+            oninput="handleSearchQuery(this.value)"
+          >
+        </div>
+        <button onclick="closeSearchModal()" class="text-gray-400 hover:text-gray-600 p-1.5 rounded-lg hover:bg-gray-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Search Results Area -->
+      <div id="modal-search-results" class="py-3 max-h-80 overflow-y-auto divide-y divide-gray-50">
+        <p class="text-xs text-gray-400 py-4 text-center">Type at least 2 characters to search medicines...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // ===== INIT PAGE =====
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderPopularMedicines();
+      updateAuthUI();
+      Cart.updateCartBadge();
+      lucide.createIcons();
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-nav');
+      menu.classList.toggle('hidden');
+    }
+
+    // Category styling map from design:
+    // 1: All Medicines (mint), 2: Healthcare Devices (light blue), 3: Vitamins (cream/yellow)
+    // 4: Personal Care (lavender), 5: First Aid (pink), 6: Baby Care (peach), 7: Wellness (teal), 8: Daily Essentials (soft blue)
+    const categoryColorStyles = [
+      { bg: 'bg-[#ecfdf5]', text: 'text-emerald-700', icon: 'pill' },
+      { bg: 'bg-[#eff6ff]', text: 'text-blue-700', icon: 'stethoscope' },
+      { bg: 'bg-[#fefce8]', text: 'text-amber-700', icon: 'package-plus' },
+      { bg: 'bg-[#f5f3ff]', text: 'text-purple-700', icon: 'sparkles' },
+      { bg: 'bg-[#fff1f2]', text: 'text-rose-700', icon: 'briefcase-medical' },
+      { bg: 'bg-[#fff7ed]', text: 'text-orange-700', icon: 'smile' },
+      { bg: 'bg-[#f0fdfa]', text: 'text-teal-700', icon: 'flower-2' },
+      { bg: 'bg-[#f1f5f9]', text: 'text-slate-700', icon: 'home' }
+    ];
+
+    function renderCategories() {
+      const container = document.getElementById('categories-container');
+      if (!container || !window.DEMO_DATA) return;
+
+      const categories = DEMO_DATA.categories;
+      container.innerHTML = categories.map((cat, idx) => {
+        const style = categoryColorStyles[idx % categoryColorStyles.length];
+        return `
+          <a href="customer_view/products.html?category=${cat.slug}" class="category-item group">
+            <div class="category-icon-box ${style.bg} ${style.text}">
+              <i data-lucide="${style.icon}" class="w-7 h-7"></i>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-gray-800 text-center group-hover:text-primary-500 leading-snug">
+              ${cat.name}
+            </span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderPopularMedicines() {
+      const container = document.getElementById('popular-products-container');
+      if (!container || !window.DEMO_DATA) return;
+
+      // First 5 products match home_page.png:
+      // 1: Paracetamol, 2: Cetirizine, 3: Omeprazole, 4: Azithromycin, 5: Vitamin D3
+      const popularProducts = DEMO_DATA.products.slice(0, 5);
+
+      container.innerHTML = popularProducts.map(p => `
+        <div class="product-card">
+          <!-- Image Box with design-exact placeholder icon -->
+          <a href="customer_view/product-details.html?id=${p.id}" class="w-full aspect-[4/3] rounded-xl bg-[#eef2f6] flex items-center justify-center text-gray-400 mb-3.5 overflow-hidden group">
+            <i data-lucide="image" class="w-10 h-10 stroke-[1.5] group-hover:scale-110 transition-transform"></i>
+          </a>
+
+          <!-- Title & Form -->
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <a href="customer_view/product-details.html?id=${p.id}" class="font-bold text-gray-900 text-base leading-snug hover:text-primary-500 transition-colors block">
+                ${p.name}
+              </a>
+              <p class="text-xs text-gray-500 mt-1">${p.description}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-3">
+              <span class="text-lg font-extrabold text-gray-900">${formatPrice(p.price)}</span>
+              <button 
+                onclick="handleAddToCart(${p.id}, event)"
+                class="btn-primary w-full py-2.5 rounded-lg text-sm font-bold shadow-sm"
+              >
+                <i data-lucide="shopping-cart" class="w-4 h-4"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleAddToCart(productId, event) {
+      event.preventDefault();
+      const product = DEMO_DATA.products.find(p => p.id === productId);
+      if (product) {
+        Cart.addItem(product, 1);
+        lucide.createIcons();
+      }
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('hero-search-input').value.trim();
+      if (query) {
+        window.location.href="customer_view/products.html?search=${encodeURIComponent(query)}";
+      }
+    }
+
+    // Modal Search Handlers
+    function openSearchModal() {
+      const modal = document.getElementById('search-modal');
+      modal.classList.add('active');
+      setTimeout(() => document.getElementById('modal-search-input')?.focus(), 100);
+    }
+
+    function closeSearchModal(e) {
+      if (!e || e.target.id === 'search-modal') {
+        document.getElementById('search-modal').classList.remove('active');
+      }
+    }
+
+    function handleSearchQuery(query) {
+      const resultsContainer = document.getElementById('modal-search-results');
+      if (!query || query.length < 2) {
+        resultsContainer.innerHTML = '<p class="text-xs text-gray-400 py-4 text-center">Type at least 2 characters to search medicines...</p>';
+        return;
+      }
+      const matches = DEMO_DATA.products.filter(p => 
+        p.name.toLowerCase().includes(query.toLowerCase()) || 
+        p.description.toLowerCase().includes(query.toLowerCase())
+      );
+      if (matches.length === 0) {
+        resultsContainer.innerHTML = '<p class="text-xs text-gray-500 py-4 text-center">No medicines found matching "' + query + '"</p>';
+      } else {
+        resultsContainer.innerHTML = matches.map(p => `
+          <div class="py-2.5 flex items-center justify-between hover:bg-gray-50 px-2 rounded-lg cursor-pointer" onclick="window.location.href="customer_view/product-details.html?id=${p.id}"">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
+                <i data-lucide="pill" class="w-5 h-5 text-primary-500"></i>
+              </div>
+              <div>
+                <h5 class="text-sm font-bold text-gray-900">${p.name}</h5>
+                <p class="text-xs text-gray-500">${p.description}</p>
+              </div>
+            </div>
+            <span class="text-sm font-bold text-primary-600">${formatPrice(p.price)}</span>
+          </div>
+        `).join('');
+        lucide.createIcons();
+      }
+    }
+  </script>
+  <!-- Floating Admin Quick Link (Small Corner) -->
+  <a href="admin/dashboard.html" class="fixed bottom-4 right-4 z-40 bg-gray-900/90 hover:bg-[#0F7A3F] text-white text-xs font-bold py-1.5 px-3.5 rounded-full shadow-lg border border-gray-700/60 hover:border-emerald-400 backdrop-blur flex items-center gap-2 transition-all opacity-85 hover:opacity-100 hover:scale-105" title="Go to Admin Dashboard">
+    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+    <span>Admin</span>
+  </a>
+</body>
+</html>
